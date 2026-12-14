@@ -54,7 +54,7 @@ export default function PropostaB() {
         <section className={s.hero}>
           <div className={s.heroPhoto}>
             <Image
-              src="/images/site/glaucia-hero.jpg"
+              src="/images/site/glaucia-poltrona.jpg"
               alt="Glaucia Soares, terapeuta de Saúde Integrativa, sorrindo"
               fill
               priority
@@ -200,7 +200,15 @@ export default function PropostaB() {
 
         {/* 8 — Contato */}
         <section className={s.contact} id="contato" aria-labelledby="contato-titulo">
-          <div className={s.inner}>
+          <div className={s.contactPhoto}>
+            <Image
+              src="/images/site/glaucia-mesa.jpg"
+              alt="Glaucia Soares sorrindo, sentada à mesa do consultório"
+              fill
+              sizes="(max-width: 900px) 100vw, 45vw"
+            />
+          </div>
+          <div className={`${s.inner} ${s.contactInner}`}>
             <h2 id="contato-titulo" className={s.contactTitle}>Vamos começar pela origem?</h2>
             <a className={s.phone} href={whatsappBooking} target="_blank" rel="noopener noreferrer">
               <WhatsAppIcon className={s.phoneIcon} />

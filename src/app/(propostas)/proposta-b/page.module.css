@@ -164,12 +164,15 @@
 }
 
 .heroPhoto img {
+  filter: saturate(0.55) brightness(0.8);
   object-fit: cover;
-  object-position: center 18%;
+  object-position: center 22%;
 }
 
 .heroPhoto::after {
-  background: linear-gradient(90deg, var(--night) 0%, rgb(26 18 22 / 0) 38%);
+  background:
+    linear-gradient(90deg, var(--night) 0%, rgb(26 18 22 / 0.6) 30%, rgb(26 18 22 / 0.15) 60%),
+    linear-gradient(0deg, rgb(26 18 22 / 0.9) 0%, rgb(26 18 22 / 0) 35%);
   content: "";
   inset: 0;
   position: absolute;
@@ -453,7 +456,35 @@
 
 /* Contact */
 .contact {
+  overflow: hidden;
   padding: clamp(4rem, 10vw, 9rem) 0;
+  position: relative;
+}
+
+.contactPhoto {
+  inset: 0 0 0 auto;
+  position: absolute;
+  width: 46%;
+}
+
+.contactPhoto img {
+  filter: saturate(0.5) brightness(0.7);
+  object-fit: cover;
+  object-position: 30% 20%;
+}
+
+.contactPhoto::after {
+  background:
+    linear-gradient(90deg, var(--night) 0%, rgb(26 18 22 / 0.55) 35%, rgb(26 18 22 / 0.25) 100%),
+    linear-gradient(0deg, var(--night) 0%, rgb(26 18 22 / 0) 30%);
+  content: "";
+  inset: 0;
+  position: absolute;
+}
+
+.contactInner {
+  position: relative;
+  z-index: 1;
 }
 
 .contactTitle {
@@ -465,7 +496,7 @@
   color: var(--action);
   display: inline-flex;
   font-family: var(--b-display), serif;
-  font-size: clamp(2.6rem, 9vw, 8.5rem);
+  font-size: clamp(2.6rem, 7vw, 6.5rem);
   font-variation-settings: "SOFT" 100;
   gap: 0.25em;
   letter-spacing: -0.04em;
@@ -597,6 +628,21 @@
 
   .aboutPhoto {
     min-height: 460px;
+  }
+
+  .contact {
+    padding-top: 0;
+  }
+
+  .contactPhoto {
+    height: 380px;
+    margin-bottom: -6rem;
+    position: relative;
+    width: 100%;
+  }
+
+  .contactPhoto::after {
+    background: linear-gradient(0deg, var(--night) 5%, rgb(26 18 22 / 0) 60%);
   }
 
   .practicePhoto {
