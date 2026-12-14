@@ -170,13 +170,14 @@
 }
 
 .heroTitle {
-  font-size: clamp(2.9rem, 6.4vw, 6.6rem);
+  font-size: clamp(2.7rem, 5.4vw, 5.5rem);
   margin-bottom: 1.75rem;
-  max-width: 11ch;
+  max-width: 13ch;
 }
 
 .heroTitle span {
   color: var(--action);
+  display: block;
 }
 
 .heroGrid {

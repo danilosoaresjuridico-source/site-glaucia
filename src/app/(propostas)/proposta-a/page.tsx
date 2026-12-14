@@ -28,7 +28,7 @@ import s from "./page.module.css";
 const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--a-display", display: "swap" });
 const text = Inter({ subsets: ["latin"], variable: "--a-text", display: "swap" });
 
-export const metadata: Metadata = { ...proposalMetadata, title: "Proposta A · Clareza" };
+export const metadata: Metadata = { ...proposalMetadata, title: "Proposta A" };
 
 export default function PropostaA() {
   return (
@@ -37,7 +37,7 @@ export default function PropostaA() {
         <div className={s.bar}>
           <Link href="/proposta-a" className={s.logo}>
             Glaucia Soares
-            <span>Enfermagem Integrativa</span>
+            <span>Saúde Integrativa</span>
           </Link>
           <nav aria-label="Navegação principal" className={s.nav}>
             <a href="#servicos">Serviços</a>
@@ -58,13 +58,13 @@ export default function PropostaA() {
             <div className={s.heroGrid}>
               <div className={s.heroCopy}>
                 <h1 className={s.heroTitle}>
-                  O cuidado que escuta o corpo <span>além dos sintomas.</span>
+                  O sintoma é o sinal. <span>O cuidado começa pela origem.</span>
                 </h1>
                 <p className={s.lead}>{heroLead}</p>
                 <div className={s.actions}>
                   <a className={s.btn} href={whatsappBooking} target="_blank" rel="noopener noreferrer">
                     <WhatsAppIcon className={s.icon} />
-                    Agendar pelo WhatsApp
+                    Quero agendar minha consulta
                   </a>
                   <a className={s.textLink} href="#como-funciona">Como funciona o atendimento</a>
                 </div>
@@ -76,10 +76,10 @@ export default function PropostaA() {
               </div>
               <div className={s.heroPhoto}>
                 <Image
-                  src="/images/site/glaucia-hero.jpg"
-                  alt="Glaucia Soares, Enfermeira Integrativa, sorrindo"
-                  width={880}
-                  height={936}
+                  src="/images/site/glaucia-poltrona.jpg"
+                  alt="Glaucia Soares, terapeuta de Saúde Integrativa, sorrindo"
+                  width={1024}
+                  height={1536}
                   priority
                   sizes="(max-width: 900px) 92vw, 40vw"
                 />
@@ -98,7 +98,7 @@ export default function PropostaA() {
                 <div className={s.actions}>
                   <a className={s.btn} href={consulta.whatsappUrl} target="_blank" rel="noopener noreferrer">
                     <WhatsAppIcon className={s.icon} />
-                    Agendar a consulta
+                    Agendar minha consulta
                   </a>
                   <Link className={s.textLink} href={`/servicos/${consulta.slug}`}>Ler mais sobre a consulta</Link>
                 </div>
@@ -114,7 +114,7 @@ export default function PropostaA() {
 
         <section className={s.section} id="como-funciona" aria-labelledby="como-titulo">
           <div className={s.wrap}>
-            <h2 id="como-titulo" className={s.h2}>Como funciona</h2>
+            <h2 id="como-titulo" className={s.h2}>Três passos até o seu plano de cuidado</h2>
             <ol className={s.steps}>
               {steps.map((step, index) => (
                 <li key={step.title}>
@@ -130,9 +130,9 @@ export default function PropostaA() {
         <section className={`${s.section} ${s.white}`} id="servicos" aria-labelledby="servicos-titulo">
           <div className={`${s.wrap} ${s.servicesGrid}`}>
             <div className={s.servicesIntro}>
-              <h2 id="servicos-titulo" className={s.h2}>Outros cuidados</h2>
+              <h2 id="servicos-titulo" className={s.h2}>Cada desequilíbrio pede um caminho</h2>
               <p className={s.body}>
-                Cada atendimento parte de uma anamnese cuidadosa e evolui para o protocolo mais adequado ao seu momento.
+                Depois da consulta, o seu plano pode reunir estes recursos, na ordem que a avaliação mostrar que o seu organismo precisa.
               </p>
             </div>
             <ol className={s.list}>
@@ -188,6 +188,12 @@ export default function PropostaA() {
               {practice.paragraphs.map((paragraph) => (
                 <p key={paragraph} className={s.body}>{paragraph}</p>
               ))}
+              <div className={s.actions}>
+                <a className={s.btn} href={whatsappBooking} target="_blank" rel="noopener noreferrer">
+                  <WhatsAppIcon className={s.icon} />
+                  {practice.cta}
+                </a>
+              </div>
             </div>
           </div>
         </section>
@@ -209,7 +215,7 @@ export default function PropostaA() {
         <section className={s.contact} id="contato" aria-labelledby="contato-titulo">
           <div className={`${s.wrap} ${s.contactGrid}`}>
             <div>
-              <h2 id="contato-titulo" className={s.contactTitle}>Agende seu atendimento</h2>
+              <h2 id="contato-titulo" className={s.contactTitle}>Vamos começar pela origem?</h2>
               <a className={s.btnLight} href={whatsappBooking} target="_blank" rel="noopener noreferrer">
                 <WhatsAppIcon className={s.icon} />
                 {phone}
@@ -247,7 +253,7 @@ export default function PropostaA() {
       <footer className={s.footer}>
         <div className={s.wrap}>
           <p className={s.footerName}>Glaucia Soares</p>
-          <p>Enfermagem Integrativa · COREN-SP 101464</p>
+          <p>Saúde Integrativa · COREN-SP 101464</p>
           <p>São José do Rio Preto/SP</p>
         </div>
       </footer>
