@@ -177,7 +177,7 @@ export default function PropostaA() {
             <div className={s.photoFrame}>
               <Image
                 src="/images/site/glaucia-equipamento.jpg"
-                alt="Glaucia Soares apresentando um equipamento de biorressonância eletrônica"
+                alt="Glaucia Soares apresentando um equipamento de avaliação biofísica"
                 width={864}
                 height={1184}
                 sizes="(max-width: 900px) 92vw, 40vw"

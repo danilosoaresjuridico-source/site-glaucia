@@ -20,13 +20,13 @@ export const address = ["Edifício Calil Buchala, Sala 122", "Rua Voluntários d
 export const hours = "Tardes, mediante agendamento";
 
 export const heroLead =
-  "Cansaço que não passa, sono que não descansa, uma digestão que nunca se acerta. Quando os sinais se repetem, a resposta raramente está no sintoma. Com biorressonância e mapeamento bioinformacional, a Glaucia identifica os desequilíbrios energéticos e bioinformacionais por trás do que você sente e mostra por onde começar.";
+  "Cansaço que não passa, sono que não descansa, uma digestão que nunca se acerta. Quando os sinais se repetem, a resposta raramente está no sintoma. Com a Avaliação Biofísica Avançada e o mapeamento bioinformacional, a Glaucia identifica os desequilíbrios energéticos e bioinformacionais por trás do que você sente e mostra por onde começar.";
 
 export const credentials = ["Terapeuta de Saúde Integrativa", "Especialista em PICS", "Biofísica Aplicada à Saúde", "COREN-SP 101464"];
 
 export const about = [
   "Terapeuta de saúde integrativa, especialista em Práticas Integrativas e Complementares em Saúde e em Biofísica Aplicada à Saúde, Glaucia enxerga a pessoa por inteiro: corpo, mente e campo energético.",
-  "Na clínica no centro de São José do Rio Preto, ela realiza avaliações de biorressonância e mapeamento bioinformacional que revelam quais sistemas do seu organismo pedem mais atenção, e em que ordem. A partir disso, monta um protocolo de reequilíbrio feito para você, e não um roteiro igual para todo mundo.",
+  "Na clínica no centro de São José do Rio Preto, ela realiza a Avaliação Biofísica Avançada e o mapeamento bioinformacional, que revelam quais sistemas do seu organismo pedem mais atenção, e em que ordem. A partir disso, monta um protocolo de reequilíbrio feito para você, e não um roteiro igual para todo mundo.",
 ];
 
 export const practice = {
@@ -34,7 +34,7 @@ export const practice = {
   cta: "Quero descobrir a origem do que sinto",
   paragraphs: [
     "Tratar só o sintoma é como desligar o alarme e deixar o incêndio. Na abordagem integrativa, a pergunta é outra: o que, no seu terreno biológico, está gerando esse sinal?",
-    "A biorressonância e o mapeamento bioinformacional mostram os padrões de desequilíbrio que estão por trás do que você sente. Cada leitura é cruzada com a sua história e o seu momento de vida. É assim que o cuidado deixa de ser tentativa e passa a ter direção.",
+    "A Avaliação Biofísica Avançada e o mapeamento bioinformacional mostram os padrões de desequilíbrio que estão por trás do que você sente. Cada leitura é cruzada com a sua história e o seu momento de vida. É assim que o cuidado deixa de ser tentativa e passa a ter direção.",
   ],
 };
 

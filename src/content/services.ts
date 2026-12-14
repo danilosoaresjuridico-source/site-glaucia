@@ -55,19 +55,19 @@ export const services: ServiceContent[] = [
   {
     slug: "biorressonancia",
     legacyPath: "/servico-biorressonancia.html",
-    eyebrow: "Biorressonância",
-    title: "Biorressonância Manual e Eletrônica",
+    eyebrow: "Tecnologia biofísica",
+    title: "Avaliação Biofísica Avançada",
     description:
-      "Seu corpo responde o tempo todo — a alimentos, ambientes, estímulos e sobrecargas. A Biorressonância é o recurso biofísico que ajuda a observar essas…",
+      "Seu corpo responde o tempo todo — a alimentos, ambientes, estímulos e sobrecargas. A Avaliação Biofísica Avançada é o recurso que ajuda a observar essas…",
     paragraphs: [
-      "Seu corpo responde o tempo todo — a alimentos, ambientes, estímulos e sobrecargas. A Biorressonância é o recurso biofísico que ajuda a observar essas respostas sutis e transformá-las em direção de cuidado.",
+      "Seu corpo responde o tempo todo — a alimentos, ambientes, estímulos e sobrecargas. A Avaliação Biofísica Avançada é o recurso que ajuda a observar essas respostas sutis e transformá-las em direção de cuidado.",
       "No meu atendimento, a avaliação pode ser manual, por instrumento de percepção biofísica, ou eletrônica, por tecnologia de leitura frequencial. Nas duas formas, o objetivo é o mesmo: identificar áreas de sobrecarga, sensibilidades do terreno biológico e prioridades de suporte — sempre interpretadas dentro do seu contexto clínico e da sua história.",
       "A sessão dura de 40 a 60 minutos, começa com uma conversa sobre seu momento atual e é totalmente confortável e não invasiva. Pode ser usada como avaliação inicial ou em momentos específicos do acompanhamento, para verificar como seu organismo está respondendo e ajustar estratégias.",
     ],
-    note: "Antes da sessão, informe uso de marcapasso ou dispositivos implantáveis, gestação, epilepsia e condições em acompanhamento. A biorressonância é ferramenta complementar — não substitui diagnóstico médico nem exames laboratoriais.",
+    note: "Antes da sessão, informe uso de marcapasso ou dispositivos implantáveis, gestação, epilepsia e condições em acompanhamento. A Avaliação Biofísica Avançada é ferramenta complementar — não substitui diagnóstico médico nem exames laboratoriais.",
     quote: "Entenda como seu organismo está respondendo.",
     whatsappUrl:
-      "https://wa.me/5517996823466?text=Ol%C3%A1%2C%20Glaucia%21%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20de%20Biorresson%C3%A2ncia.",
+      "https://wa.me/5517996823466?text=Ol%C3%A1%2C%20Glaucia%21%20Gostaria%20de%20agendar%20uma%20Avalia%C3%A7%C3%A3o%20Biof%C3%ADsica%20Avan%C3%A7ada.",
     cardDescription:
       "Avaliação biofísica das respostas sutis do organismo, identificando sobrecargas e prioridades de cuidado.",
   },
@@ -141,7 +141,7 @@ export const services: ServiceContent[] = [
     paragraphs: [
       "Cansaço persistente, sensação de peso, digestão irregular, exposição frequente a poluentes ou químicos? Antes de olhar para sintomas isolados, vale olhar para o terreno onde tudo acontece: o seu organismo como um todo.",
       "A Limpeza e Modulação do Terreno Biológico é um protocolo integrativo e progressivo de organização funcional. Nada de “desintoxicação” agressiva: a proposta é apoiar o corpo por etapas, respeitando sua capacidade de adaptação, para que ele recupere melhores condições de equilíbrio e autorregulação.",
-      "Tudo começa com uma avaliação integrativa completa — histórico, hábitos, hidratação, sono, exposições ambientais — que pode ser aprofundada com mapeamento bioinformacional ou biorressonância. A partir dela, eu monto a sua estratégia personalizada: orientações de hidratação e rotina, suporte nutricional, suplementação quando indicada, água vitalizada, recursos biofísicos e acompanhamento próximo da resposta do seu organismo.",
+      "Tudo começa com uma avaliação integrativa completa — histórico, hábitos, hidratação, sono, exposições ambientais — que pode ser aprofundada com mapeamento bioinformacional ou Avaliação Biofísica Avançada. A partir dela, eu monto a sua estratégia personalizada: orientações de hidratação e rotina, suporte nutricional, suplementação quando indicada, água vitalizada, recursos biofísicos e acompanhamento próximo da resposta do seu organismo.",
       "A primeira avaliação dura de 60 a 90 minutos; as sessões complementares, de 30 a 60.",
     ],
     note: "É essencial informar doenças renais, hepáticas ou cardíacas, gestação, amamentação, uso de anticoagulantes, quimioterapia, imunossupressores e medicamentos contínuos. Protocolo complementar: não substitui tratamentos médicos.",
