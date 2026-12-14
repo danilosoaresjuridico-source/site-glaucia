@@ -191,9 +191,17 @@
 }
 
 .heroTitle {
-  font-size: clamp(3rem, 7.6vw, 8rem);
-  max-width: 11ch;
-  text-wrap: balance;
+  font-size: clamp(2.75rem, 6.4vw, 6.75rem);
+  max-width: 12ch;
+}
+
+.titleLine {
+  display: block;
+}
+
+.titleLine + .titleLine {
+  color: var(--on-dark-muted);
+  margin-top: 0.15em;
 }
 
 .lead {

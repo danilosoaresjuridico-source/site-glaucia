@@ -28,7 +28,7 @@ import s from "./page.module.css";
 const display = Fraunces({ subsets: ["latin"], axes: ["SOFT", "opsz"], variable: "--b-display", display: "swap" });
 const text = Hanken_Grotesk({ subsets: ["latin"], variable: "--b-text", display: "swap" });
 
-export const metadata: Metadata = { ...proposalMetadata, title: "Proposta B · Escuta" };
+export const metadata: Metadata = { ...proposalMetadata, title: "Proposta B" };
 
 export default function PropostaB() {
   return (
@@ -64,13 +64,14 @@ export default function PropostaB() {
           <div className={s.heroCopy}>
             <p className={s.place}>Saúde Integrativa — São José do Rio Preto</p>
             <h1 className={s.heroTitle}>
-              O cuidado que escuta o corpo além dos sintomas
+              <span className={s.titleLine}>O sintoma é o sinal.</span>{" "}
+              <span className={s.titleLine}>O cuidado começa pela origem.</span>
             </h1>
             <p className={s.lead}>{heroLead}</p>
             <div className={s.actions}>
               <a className={s.cta} href={whatsappBooking} target="_blank" rel="noopener noreferrer">
                 <WhatsAppIcon className={s.icon} />
-                <span>Agendar pelo WhatsApp</span>
+                <span>Quero agendar minha consulta</span>
               </a>
               <a className={s.ghost} href="#como-funciona">Como funciona</a>
             </div>
@@ -91,7 +92,7 @@ export default function PropostaB() {
               <div className={s.actions}>
                 <a className={s.cta} href={consulta.whatsappUrl} target="_blank" rel="noopener noreferrer">
                   <WhatsAppIcon className={s.icon} />
-                  <span>Agendar a consulta</span>
+                  <span>Agendar minha consulta</span>
                 </a>
                 <Link className={s.ghost} href={`/servicos/${consulta.slug}`}>Ler mais</Link>
               </div>
@@ -102,7 +103,7 @@ export default function PropostaB() {
         {/* 3 — Como funciona */}
         <section className={s.steps} id="como-funciona" aria-labelledby="como-titulo">
           <div className={s.inner}>
-            <h2 id="como-titulo" className={s.h2}>Como funciona</h2>
+            <h2 id="como-titulo" className={s.h2}>Três passos até o seu plano de cuidado</h2>
             <ol className={s.stepList}>
               {steps.map((step, index) => (
                 <li key={step.title}>
@@ -119,9 +120,9 @@ export default function PropostaB() {
         <section className={s.index} id="cuidados" aria-labelledby="cuidados-titulo">
           <div className={s.inner}>
             <div className={s.indexHead}>
-              <h2 id="cuidados-titulo" className={s.h2}>Um cuidado, muitas dimensões</h2>
+              <h2 id="cuidados-titulo" className={s.h2}>Cada desequilíbrio pede um caminho</h2>
               <p className={s.body}>
-                Cada atendimento parte de uma anamnese cuidadosa e evolui para o protocolo mais adequado ao seu momento.
+                Depois da consulta, o seu plano pode reunir estes recursos, na ordem que a avaliação mostrar que o seu organismo precisa.
               </p>
             </div>
             <ul className={s.indexList}>
@@ -168,6 +169,12 @@ export default function PropostaB() {
               {practice.paragraphs.map((paragraph) => (
                 <p key={paragraph} className={s.body}>{paragraph}</p>
               ))}
+              <div className={s.actions}>
+                <a className={s.cta} href={whatsappBooking} target="_blank" rel="noopener noreferrer">
+                  <WhatsAppIcon className={s.icon} />
+                  <span>{practice.cta}</span>
+                </a>
+              </div>
             </div>
             <div className={s.practicePhoto}>
               <Image
@@ -194,7 +201,7 @@ export default function PropostaB() {
         {/* 8 — Contato */}
         <section className={s.contact} id="contato" aria-labelledby="contato-titulo">
           <div className={s.inner}>
-            <h2 id="contato-titulo" className={s.contactTitle}>Agende seu atendimento</h2>
+            <h2 id="contato-titulo" className={s.contactTitle}>Vamos começar pela origem?</h2>
             <a className={s.phone} href={whatsappBooking} target="_blank" rel="noopener noreferrer">
               <WhatsAppIcon className={s.phoneIcon} />
               {phone}

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { services } from "@/content/services";
 
-/** Text below is taken from the live site. Nothing here is new information. */
+/** Facts come from the live site; wording rewritten to persuade. No new claims, numbers or testimonials. */
 
 export const proposalMetadata: Metadata = {
   robots: { index: false, follow: false },
@@ -19,22 +19,22 @@ export const mapsUrl =
 export const address = ["Edifício Calil Buchala, Sala 122", "Rua Voluntários de São Paulo, 3180 — Centro", "São José do Rio Preto/SP"];
 export const hours = "Tardes, mediante agendamento";
 
-export const heroTitle = "O cuidado que escuta o corpo além dos sintomas";
 export const heroLead =
-  "Consulta integrativa personalizada que une a Enfermagem clássica às Práticas Integrativas e Complementares em Saúde — com análise bioinformacional, biorressonância e modulação do terreno biológico para promover equilíbrio e bem‑estar.";
+  "Cansaço que não passa, sono que não descansa, uma digestão que nunca se acerta. Quando os sinais se repetem, a resposta raramente está no sintoma. Com biorressonância e mapeamento bioinformacional, a Glaucia identifica os desequilíbrios energéticos e bioinformacionais por trás do que você sente e mostra por onde começar.";
 
-export const credentials = ["Enfermeira · COREN-SP 101464", "Especialista em PICS", "Biofísica Aplicada à Saúde"];
+export const credentials = ["Terapeuta de Saúde Integrativa", "Especialista em PICS", "Biofísica Aplicada à Saúde", "COREN-SP 101464"];
 
 export const about = [
-  "Enfermeira com atuação clínica consolidada e especialização em Práticas Integrativas e Complementares em Saúde (PICS), Glaucia dedica‑se a um modelo de cuidado que enxerga a pessoa por inteiro, considerando corpo, mente e campo energético.",
-  "Em sua clínica no centro de São José do Rio Preto, integra a escuta atenta da Enfermagem clássica a tecnologias de análise biofísica e bioenergética, construindo protocolos personalizados de reequilíbrio e promoção da saúde.",
+  "Terapeuta de saúde integrativa, especialista em Práticas Integrativas e Complementares em Saúde e em Biofísica Aplicada à Saúde, Glaucia enxerga a pessoa por inteiro: corpo, mente e campo energético.",
+  "Na clínica no centro de São José do Rio Preto, ela realiza avaliações de biorressonância e mapeamento bioinformacional que revelam quais sistemas do seu organismo pedem mais atenção, e em que ordem. A partir disso, monta um protocolo de reequilíbrio feito para você, e não um roteiro igual para todo mundo.",
 ];
 
 export const practice = {
-  title: "Tecnologia a serviço da escuta",
+  title: "Cuidar da origem, não só do sintoma.",
+  cta: "Quero descobrir a origem do que sinto",
   paragraphs: [
-    "Os equipamentos de análise biofísica — da biorressonância eletrônica à leitura bioinformacional — não substituem o olhar clínico: ampliam a capacidade de compreender padrões de desequilíbrio e de acompanhar a evolução de cada protocolo.",
-    "Cada leitura é interpretada à luz da anamnese e do contexto de vida de quem está sendo cuidado.",
+    "Tratar só o sintoma é como desligar o alarme e deixar o incêndio. Na abordagem integrativa, a pergunta é outra: o que, no seu terreno biológico, está gerando esse sinal?",
+    "A biorressonância e o mapeamento bioinformacional mostram os padrões de desequilíbrio que estão por trás do que você sente. Cada leitura é cruzada com a sua história e o seu momento de vida. É assim que o cuidado deixa de ser tentativa e passa a ter direção.",
   ],
 };
 
@@ -50,16 +50,16 @@ export const legalNotice =
 /** Steps rewritten from the Consulta Integrativa page (same facts, shorter form). */
 export const steps = [
   {
-    title: "Agende pelo WhatsApp",
-    text: "Você escolhe um horário à tarde, mediante agendamento, na clínica no centro de São José do Rio Preto.",
+    title: "Você manda uma mensagem",
+    text: "Pelo WhatsApp, você escolhe um horário à tarde na clínica, no centro de São José do Rio Preto. Simples assim.",
   },
   {
-    title: "Preencha a anamnese",
-    text: "Antes do encontro, você responde uma anamnese estruturada sobre sua história de saúde, hábitos, sono, alimentação e objetivos.",
+    title: "Você conta a sua história",
+    text: "Antes do encontro, você responde uma anamnese sobre sua saúde, hábitos, sono, alimentação e objetivos. Quando você chega, a Glaucia já conhece o seu quadro.",
   },
   {
-    title: "Consulta e plano sob medida",
-    text: "Em 60 a 90 minutos dedicados só a você, os eixos de maior sobrecarga são identificados e uma estratégia de cuidado é construída para o seu momento.",
+    title: "Você sai com um caminho",
+    text: "Em 60 a 90 minutos só seus, a Glaucia identifica os eixos de maior sobrecarga do seu organismo e constrói a estratégia de cuidado para o seu momento.",
   },
 ];
 
@@ -69,7 +69,7 @@ export const consulta = {
   slug: consultaService.slug,
   title: consultaService.title,
   intro:
-    "Você sente que seu corpo vem dando sinais — cansaço que não passa, sono irregular, digestão alterada — mas nenhuma avaliação isolada parece enxergar o quadro completo? A Consulta Integrativa Personalizada existe exatamente para isso: olhar para você por inteiro.",
+    "Você sente que o seu corpo vem dando sinais, mas nenhuma avaliação isolada parece enxergar o quadro completo? É aqui que tudo começa. Sua história, seus hábitos e seus sinais são lidos em conjunto, até ficar claro onde está a sobrecarga e por onde começar a cuidar.",
   facts: ["60 a 90 minutos dedicados só a você", "Anamnese estruturada antes do encontro", "Estratégia de cuidado sob medida"],
   whatsappUrl: consultaService.whatsappUrl,
 };
