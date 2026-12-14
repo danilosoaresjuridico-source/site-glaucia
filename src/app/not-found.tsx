@@ -1,8 +1,12 @@
 import Link from "next/link";
+import { SiteFooter } from "@/components/layout/site-footer";
+import { SiteHeader } from "@/components/layout/site-header";
 import styles from "./not-found.module.css";
 
 export default function NotFound() {
   return (
+    <>
+    <SiteHeader />
     <main id="conteudo-principal" className={styles.page}>
       <div className={styles.content}>
         <p className={styles.code}>ERRO 404</p>
@@ -14,5 +18,7 @@ export default function NotFound() {
         </div>
       </div>
     </main>
+    <SiteFooter />
+    </>
   );
 }
