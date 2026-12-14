@@ -3,6 +3,9 @@ import { services } from "@/content/services";
 
 /** Facts come from the live site; wording rewritten to persuade. No new claims, numbers or testimonials. */
 
+export const proposalDescription =
+  "O sintoma é o sinal. O cuidado começa pela origem. Prévia do novo site de Glaucia Soares, Saúde Integrativa em São José do Rio Preto.";
+
 export const proposalMetadata: Metadata = {
   robots: { index: false, follow: false },
 };

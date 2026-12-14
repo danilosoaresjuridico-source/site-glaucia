@@ -19,6 +19,7 @@ import {
   otherServices,
   phone,
   practice,
+  proposalDescription,
   proposalMetadata,
   steps,
   whatsappBooking,
@@ -28,7 +29,13 @@ import s from "./page.module.css";
 const display = Fraunces({ subsets: ["latin"], axes: ["SOFT", "opsz"], variable: "--b-display", display: "swap" });
 const text = Hanken_Grotesk({ subsets: ["latin"], variable: "--b-text", display: "swap" });
 
-export const metadata: Metadata = { ...proposalMetadata, title: "Proposta B" };
+export const metadata: Metadata = {
+  ...proposalMetadata,
+  title: { absolute: "Proposta B · Glaucia Soares — Saúde Integrativa" },
+  description: proposalDescription,
+  openGraph: { title: "Proposta B · Glaucia Soares — Saúde Integrativa", description: proposalDescription, locale: "pt_BR", type: "website" },
+  twitter: { card: "summary_large_image", title: "Proposta B · Glaucia Soares — Saúde Integrativa", description: proposalDescription },
+};
 
 export default function PropostaB() {
   return (
