@@ -55,14 +55,14 @@ export default function PropostaB() {
           <div className={s.heroPhoto}>
             <Image
               src="/images/site/glaucia-hero.jpg"
-              alt="Glaucia Soares, Enfermeira Integrativa, sorrindo"
+              alt="Glaucia Soares, terapeuta de Saúde Integrativa, sorrindo"
               fill
               priority
               sizes="(max-width: 900px) 100vw, 52vw"
             />
           </div>
           <div className={s.heroCopy}>
-            <p className={s.place}>Enfermagem Integrativa — São José do Rio Preto</p>
+            <p className={s.place}>Saúde Integrativa — São José do Rio Preto</p>
             <h1 className={s.heroTitle}>
               O cuidado que escuta o corpo além dos sintomas
             </h1>
@@ -171,10 +171,10 @@ export default function PropostaB() {
             </div>
             <div className={s.practicePhoto}>
               <Image
-                src="/images/site/glaucia-equipamento.jpg"
-                alt="Glaucia Soares apresentando um equipamento de biorressonância eletrônica"
-                width={864}
-                height={1184}
+                src="/images/site/glaucia-retrato.jpg"
+                alt="Retrato de Glaucia Soares em preto e branco, com a mão no rosto"
+                width={820}
+                height={872}
                 sizes="(max-width: 900px) 90vw, 36vw"
               />
             </div>
@@ -229,7 +229,7 @@ export default function PropostaB() {
           <p className={s.legal}>{legalNotice}</p>
           <div className={s.footerRow}>
             <p className={s.footerName}>Glaucia Soares</p>
-            <p>Enfermagem Integrativa · COREN-SP 101464 · São José do Rio Preto/SP</p>
+            <p>Saúde Integrativa · COREN-SP 101464 · São José do Rio Preto/SP</p>
           </div>
         </div>
       </footer>
