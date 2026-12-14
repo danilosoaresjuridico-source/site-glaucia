@@ -170,9 +170,9 @@
 }
 
 .heroTitle {
-  font-size: clamp(2.7rem, 5.4vw, 5.5rem);
+  font-size: clamp(2.6rem, 4.6vw, 4.75rem);
   margin-bottom: 1.75rem;
-  max-width: 13ch;
+  max-width: 16ch;
 }
 
 .heroTitle span {
@@ -181,10 +181,10 @@
 }
 
 .heroGrid {
-  align-items: center;
+  align-items: stretch;
   display: grid;
   gap: clamp(2rem, 5vw, 5rem);
-  grid-template-columns: 1.35fr 0.65fr;
+  grid-template-columns: 1.15fr 0.85fr;
 }
 
 .lead {
@@ -212,10 +212,16 @@
   width: 100%;
 }
 
+.heroPhoto {
+  position: relative;
+}
+
 .heroPhoto img {
-  aspect-ratio: 4 / 5;
-  max-height: 74vh;
+  height: 100%;
+  inset: 0;
   object-fit: cover;
+  object-position: center 18%;
+  position: absolute;
 }
 
 /* Consulta highlight */
@@ -534,9 +540,12 @@
     order: -1;
   }
 
+  .heroPhoto {
+    aspect-ratio: 4 / 3.6;
+  }
+
   .heroPhoto img {
-    aspect-ratio: 4 / 3.4;
-    object-position: center 20%;
+    object-position: center 15%;
   }
 
   .steps {
