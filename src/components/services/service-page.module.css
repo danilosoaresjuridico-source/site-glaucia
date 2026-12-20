@@ -80,3 +80,11 @@
 .noBreak {
   white-space: nowrap;
 }
+
+.serviceImage {
+  border-radius: 22px;
+  display: block;
+  height: auto;
+  margin-bottom: 2rem;
+  width: 100%;
+}
