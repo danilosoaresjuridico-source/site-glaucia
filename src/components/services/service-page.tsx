@@ -36,6 +36,10 @@ export function ServicePage({ service }: { service: ServiceContent }) {
       </header>
       <article className={styles.content}>
         <div className={styles.wrap}>
+          {service.image ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img className={styles.serviceImage} src={service.image.src} alt={service.image.alt} />
+          ) : null}
           {service.paragraphs.map((paragraph) => (
             <p key={paragraph}>{withNonBreakingHyphens(paragraph)}</p>
           ))}
