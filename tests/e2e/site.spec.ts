@@ -130,6 +130,10 @@ test("catálogo agrupa ativos primeiro com cards alinhados e responsivos", async
   }));
   expect(new Set(mobileGeometry.map(({ y }) => Math.round(y))).size).toBe(7);
   expect(mobileGeometry.every(({ right, width, x }) => x >= 0 && right <= 360 && width > 0)).toBe(true);
+
+  // Fechar a página enquanto o `next start` local gera uma imagem pela primeira vez
+  // deixa essa imagem travada até reiniciar o servidor, derrubando os testes seguintes.
+  await page.waitForLoadState("networkidle");
 });
 
 test("contato exibe ícones locais e preserva links acessíveis", async ({ page }) => {
