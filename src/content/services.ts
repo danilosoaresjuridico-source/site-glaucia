@@ -159,26 +159,6 @@ export const services: ServiceContent[] = [
       "Protocolo progressivo de organização funcional, apoiando os processos naturais de equilíbrio do organismo.",
     cardTitle: "Limpeza e Modulação do Terreno",
   },
-  {
-    slug: "enfermagem-homecare",
-    legacyPath: "/servico-enfermagem-homecare.html",
-    eyebrow: "Enfermagem",
-    title: "Enfermagem Clássica & Homecare",
-    description:
-      "Há momentos em que o que a família mais precisa é de presença profissional: alguém com olhar clínico, técnica segura e acolhimento — na clínica ou na…",
-    paragraphs: [
-      "Há momentos em que o que a família mais precisa é de presença profissional: alguém com olhar clínico, técnica segura e acolhimento — na clínica ou na sua casa.",
-      "Na frente de Enfermagem Clássica & Homecare, reúno os atendimentos convencionais que realizo dentro do escopo técnico e legal da Enfermagem: avaliação de sinais vitais, acompanhamento de pressão e glicemia, curativos simples, cuidados com a pele, apoio pós-operatório, administração de medicações conforme prescrição, acompanhamento de idosos e pessoas com mobilidade reduzida, organização da rotina de cuidados e orientação à família.",
-      "No atendimento domiciliar, eu também avalio o ambiente, os recursos disponíveis e os riscos à segurança do paciente — para que o cuidado funcione de verdade no dia a dia da casa. Consultas e orientações duram de 40 a 60 minutos; a frequência pode ser pontual, semanal ou ajustada à condição do paciente.",
-      "Para o atendimento, tenha em mãos diagnóstico médico, prescrição atualizada, medicamentos em uso e exames recentes.",
-    ],
-    note: "Em situações de urgência — dor intensa, falta de ar, sinais de AVC, piora súbita — procure imediatamente um serviço médico de emergência: o atendimento de Enfermagem não substitui pronto atendimento.",
-    quote: "Cuidado técnico e humano, onde você precisar.",
-    whatsappUrl:
-      "https://wa.me/5517996823466?text=Ol%C3%A1%2C%20Glaucia%21%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20Enfermagem%20Cl%C3%A1ssica%20e%20Homecare.",
-    cardDescription:
-      "Consultas, procedimentos e orientações de Enfermagem, no consultório ou no conforto da sua casa.",
-  },
 ];
 
 export function getService(slug: string) {

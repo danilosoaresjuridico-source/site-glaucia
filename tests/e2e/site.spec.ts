@@ -9,7 +9,6 @@ const serviceSlugs = [
   "toque-bioeletroquantico",
   "relaxamento-neurofuncional",
   "terreno-biologico",
-  "enfermagem-homecare",
 ];
 
 const kitSlugs = [
@@ -41,7 +40,6 @@ const redirects = [
   ["/servico-toque-bioeletroquantico.html", "/servicos/toque-bioeletroquantico"],
   ["/servico-relaxamento-neurofuncional.html", "/servicos/relaxamento-neurofuncional"],
   ["/servico-terreno-biologico.html", "/servicos/terreno-biologico"],
-  ["/servico-enfermagem-homecare.html", "/servicos/enfermagem-homecare"],
 ] as const;
 
 test("todas as rotas públicas respondem", async ({ request }) => {
@@ -65,6 +63,15 @@ test("URLs HTML antigas redirecionam diretamente com 308", async ({ request }) =
     expect(response.status(), source).toBe(308);
     expect(response.headers().location, source).toBe(destination);
   }
+});
+
+test("serviço suspenso de homecare leva à lista de serviços e sai do sitemap", async ({ request }) => {
+  for (const path of ["/servicos/enfermagem-homecare", "/servico-enfermagem-homecare.html"]) {
+    const response = await request.get(path, { maxRedirects: 0 });
+    expect(response.status(), path).toBe(307);
+    expect(response.headers().location, path).toBe("/#servicos");
+  }
+  expect(await (await request.get("/sitemap.xml")).text()).not.toContain("homecare");
 });
 
 test("slug de kit desconhecido retorna 404 real", async ({ request }) => {
@@ -253,7 +260,7 @@ test("textos retirados pela Glaucia não aparecem em nenhuma página", async ({ 
   for (const path of ["/", "/kit", ...serviceSlugs.map((slug) => `/servicos/${slug}`), ...kitSlugs.map((slug) => `/kit/${slug}`)]) {
     await page.goto(path);
     const text = `${await page.title()} ${await page.locator("body").innerText()} ${await page.locator('meta[name="description"]').getAttribute("content")}`;
-    expect(text, path).not.toMatch(/biorresson|escuta|enfermagem integrativa|enfermeira integrativa/i);
+    expect(text, path).not.toMatch(/home ?care|domiciliar|enfermagem clássica|biorresson|escuta|enfermagem integrativa|enfermeira integrativa/i);
     expect(text, path).toContain("As práticas integrativas são complementares e não substituem diagnóstico");
     expect(text, path).toContain("COREN-SP 101464");
   }

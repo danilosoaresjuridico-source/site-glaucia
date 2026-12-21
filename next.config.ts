@@ -43,11 +43,9 @@ const nextConfig: NextConfig = {
         destination: "/servicos/terreno-biologico",
         permanent: true,
       },
-      {
-        source: "/servico-enfermagem-homecare.html",
-        destination: "/servicos/enfermagem-homecare",
-        permanent: true,
-      },
+      // Serviço suspenso (dez/2026): redirecionamento temporário, pois pode voltar.
+      { source: "/servico-enfermagem-homecare.html", destination: "/#servicos", permanent: false },
+      { source: "/servicos/enfermagem-homecare", destination: "/#servicos", permanent: false },
     ];
   },
 };
