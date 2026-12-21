@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { WhatsAppIcon } from "@/components/icons/whatsapp-icon";
@@ -48,6 +49,7 @@ export function SiteHeader() {
   return (
     <header className={`${styles.header} ${scrolled ? styles.scrolled : ""}`}>
       <Link className={styles.logo} href="/" onClick={close}>
+        <Image src="/images/marca/monograma-aurora.png" alt="" width={52} height={52} priority />
         Glaucia Soares
       </Link>
       <button

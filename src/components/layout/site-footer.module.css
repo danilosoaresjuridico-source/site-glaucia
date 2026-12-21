@@ -11,8 +11,14 @@
   padding-bottom: 2rem;
 }
 
+.logo {
+  filter: drop-shadow(0 0 10px rgb(255 196 160 / 0.35)) drop-shadow(0 0 22px rgb(200 160 255 / 0.25));
+  height: auto;
+  width: 210px;
+}
+
 .row {
-  align-items: baseline;
+  align-items: center;
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem 2rem;
