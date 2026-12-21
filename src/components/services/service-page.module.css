@@ -1,90 +1,131 @@
 .hero {
-  background: linear-gradient(165deg, var(--brand-light-sand), var(--brand-sand));
-  padding: 9rem 5vw 4rem;
+  padding: clamp(8rem, 14vw, 12rem) 0 clamp(3.5rem, 8vw, 7rem);
 }
 
-.wrap {
-  margin-inline: auto;
-  max-width: 780px;
+.heroWithImage {
+  align-items: center;
+  display: grid;
+  gap: clamp(2rem, 5vw, 5rem);
+  grid-template-columns: 1.1fr 0.9fr;
 }
 
 .hero h1 {
-  color: var(--brand-deep-green);
-  font-size: clamp(2.4rem, 6vw, 3.7rem);
+  font-size: clamp(2.5rem, 6.4vw, 6rem);
+  max-width: 15ch;
+}
+
+.hero .heroWithImage h1 {
+  font-size: clamp(2.35rem, 4.4vw, 4.25rem);
 }
 
 .breadcrumbs {
-  color: #536158;
-  font-size: var(--type-ui);
-  line-height: 1.6;
-  margin-bottom: 1.5rem;
+  color: var(--muted);
+  font-size: 1.0625rem;
+  margin-bottom: 2rem;
 }
 
 .breadcrumbs a {
-  color: var(--brand-deep-green);
+  display: inline-block;
+  padding-block: 0.5rem;
+  text-underline-offset: 5px;
+}
+
+.lead {
+  color: var(--muted);
+  font-size: clamp(1.125rem, 1.5vw, 1.375rem);
+  margin-top: 2rem;
+  max-width: 54ch;
+}
+
+.image {
+  border-radius: 24px;
+  display: block;
+  width: 100%;
 }
 
 .content {
-  line-height: var(--line-reading);
-  padding: clamp(3rem, 7vw, 4.5rem) 5vw;
+  padding: clamp(4rem, 9vw, 8rem) 0;
 }
 
-.content p + p {
-  margin-top: 1.25rem;
+.contentGrid {
+  align-items: start;
+  display: grid;
+  gap: clamp(2.5rem, 6vw, 6rem);
+  grid-template-columns: 1.5fr 1fr;
+}
+
+.reading {
+  font-size: 1.1875rem;
+}
+
+.reading p + p {
+  margin-top: 1.5rem;
 }
 
 .note {
-  background: var(--brand-sand);
-  border-left: 3px solid var(--brand-gold);
-  border-radius: 16px;
-  color: #43504a;
-  font-size: var(--type-legal);
-  line-height: var(--line-reading);
-  margin: 2rem 0;
-  padding: 1.4rem 1.7rem;
+  border-top: 1px solid var(--line);
+  padding-top: 1.5rem;
 }
 
-.cta {
-  background: var(--brand-deep-green);
-  border-radius: 22px;
-  margin-top: 2.5rem;
-  padding: clamp(2rem, 6vw, 2.8rem);
-  text-align: center;
+.note h2 {
+  font-size: 1.75rem;
+  margin-bottom: 0.75rem;
 }
 
-.cta p {
-  color: var(--brand-light-sand);
-  font-family: var(--font-cormorant), serif;
-  font-size: clamp(1.45rem, 4vw, 1.8rem);
-  font-style: italic;
-  margin-bottom: 1.3rem;
-  margin-inline: auto;
+.note p {
+  color: var(--muted);
 }
 
-.cta a {
-  background: var(--brand-gold);
+.invite {
+  background: var(--berry);
+  padding: clamp(4rem, 9vw, 8rem) 0;
 }
 
-.back {
-  color: #526158;
-  display: block;
-  font-size: var(--type-ui);
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  margin-top: 2rem;
-  text-align: center;
-  text-decoration: none;
-  text-transform: uppercase;
+.invite h2 {
+  font-size: clamp(2.2rem, 5vw, 4.4rem);
+  max-width: 18ch;
 }
 
-.noBreak {
-  white-space: nowrap;
+.others {
+  padding: clamp(4rem, 8vw, 7rem) 0;
 }
 
-.serviceImage {
-  border-radius: 22px;
-  display: block;
-  height: auto;
+.others h2 {
+  font-size: clamp(1.9rem, 3.4vw, 3rem);
   margin-bottom: 2rem;
-  width: 100%;
+}
+
+.others ul {
+  column-gap: clamp(2rem, 6vw, 6rem);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  list-style: none;
+}
+
+.others li {
+  border-top: 1px solid var(--line);
+}
+
+.others a {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  font-variation-settings: "SOFT" 100;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  padding: 1.1rem 0;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.others a:hover {
+  color: var(--action);
+}
+
+@media (max-width: 960px) {
+  .heroWithImage,
+  .contentGrid,
+  .others ul {
+    grid-template-columns: 1fr;
+  }
 }

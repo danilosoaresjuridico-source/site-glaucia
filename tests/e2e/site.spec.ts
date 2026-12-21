@@ -22,6 +22,16 @@ const kitSlugs = [
   "kit-autoafeto",
 ];
 
+const keyPaths = [
+  "/",
+  "/kit",
+  "/kit/kit-acalmamento",
+  "/kit/kit-recomposicao",
+  "/servicos/consulta-integrativa",
+  "/servicos/mapeamento-bioinformacional",
+  "/servicos/relaxamento-neurofuncional",
+];
+
 const redirects = [
   ["/index.html", "/"],
   ["/servico-consulta-integrativa.html", "/servicos/consulta-integrativa"],
@@ -125,7 +135,7 @@ test("catálogo agrupa ativos primeiro com cards alinhados e responsivos", async
 test("contato exibe ícones locais e preserva links acessíveis", async ({ page }) => {
   await page.goto("/#contato");
   for (const [network, href, label] of [
-    ["whatsapp", "https://wa.me/5517996823466", "(17) 99682-3466"],
+    ["whatsapp", /^https:\/\/wa\.me\/5517996823466/, "(17) 99682-3466"],
     ["instagram", "https://instagram.com/terapiaglau", "@terapiaglau"],
   ] as const) {
     const link = page.locator(`[data-contact-link="${network}"]`);
@@ -216,123 +226,46 @@ test("menu móvel é operável por teclado e restaura foco", async ({ page }) =>
   await expect(button).toHaveAttribute("aria-expanded", "false");
 });
 
-test("propagação frequencial move o pulso e as ondas com movimento normal", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.goto("/");
-  const flow = page.locator("[data-frequency-flow]");
-  await expect(flow).toBeVisible();
-  await expect(flow).toHaveAttribute("aria-hidden", "true");
-  await expect(flow.locator("svg")).toHaveAttribute("focusable", "false");
-  await expect(flow.locator("animateMotion")).toHaveAttribute("dur", "10.5s");
-  expect(await flow.locator("[tabindex]").count()).toBe(0);
-
-  const activeMotion = await flow.evaluate((element) => ({
-    animationName: getComputedStyle(element.querySelector("[data-frequency-waves]")!).animationName,
-    animationDuration: getComputedStyle(element.querySelector("[data-frequency-waves]")!).animationDuration,
-    animationPlayState: getComputedStyle(element.querySelector("[data-frequency-waves]")!).animationPlayState,
-    overflow: getComputedStyle(element).overflowX,
-    reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches,
-    width: element.getBoundingClientRect().width,
-  }));
-  expect(activeMotion.reducedMotion).toBe(false);
-  expect(activeMotion.animationName).not.toBe("none");
-  expect(activeMotion.animationDuration).toBe("10.8s");
-  expect(activeMotion.animationPlayState).toBe("running");
-  expect(activeMotion.overflow).toBe("hidden");
-  expect(activeMotion.width).toBeLessThanOrEqual(await page.evaluate(() => document.documentElement.clientWidth));
-
-  const movingPulse = flow.locator("[data-frequency-pulse] circle").first();
-  const pulsePosition = () => movingPulse.evaluate((circle) => {
-    const matrix = (circle as SVGGraphicsElement).getScreenCTM();
-    if (!matrix) throw new Error("Não foi possível medir a posição do pulso");
-    return { x: matrix.e, y: matrix.f };
-  });
-  const first = await pulsePosition();
-  await page.waitForTimeout(850);
-  const second = await pulsePosition();
-  expect(Math.hypot(second.x - first.x, second.y - first.y)).toBeGreaterThan(20);
+test("WhatsApp fica sempre a um toque", async ({ page }) => {
+  for (const width of [360, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    for (const path of ["/", "/kit", "/servicos/agua-vitalizada"]) {
+      await page.goto(path);
+      const button = width === 360
+        ? page.getByRole("link", { name: "Agendar pelo WhatsApp" }).last()
+        : page.getByRole("banner").getByRole("link", { name: "Agendar" });
+      for (const position of [0, 1500]) {
+        await page.evaluate((top) => window.scrollTo({ top, behavior: "instant" }), position);
+        await expect(button, `${path} em ${width}px`).toBeInViewport();
+      }
+      await expect(button).toHaveAttribute("href", /wa\.me\/5517996823466/);
+      await expect(button).toHaveAttribute("rel", "noopener noreferrer");
+      expect((await button.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    }
+  }
 });
 
-test("propagação frequencial permanece estática com movimento reduzido", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/");
-  const flow = page.locator("[data-frequency-flow]");
-  const reducedMotion = await flow.evaluate((element) => ({
-    moving: getComputedStyle(element.querySelector("[data-frequency-pulse]")!).display,
-    reduced: matchMedia("(prefers-reduced-motion: reduce)").matches,
-    static: getComputedStyle(element.querySelector("[data-frequency-static-pulse]")!).display,
-    waveAnimation: getComputedStyle(element.querySelector("[data-frequency-waves]")!).animationName,
-    pathAnimations: [...element.querySelectorAll("[data-frequency-waves] path")].map(
-      (path) => getComputedStyle(path).animationName,
-    ),
-  }));
-  expect(reducedMotion.reduced).toBe(true);
-  expect(reducedMotion.moving).toBe("none");
-  expect(reducedMotion.static).not.toBe("none");
-  expect(reducedMotion.waveAnimation).toBe("none");
-  expect(reducedMotion.pathAnimations).toEqual(["none", "none", "none"]);
-
-  const staticPulse = flow.locator("[data-frequency-static-pulse] circle").first();
-  const position = () => staticPulse.evaluate((circle) => {
-    const matrix = (circle as SVGGraphicsElement).getScreenCTM();
-    if (!matrix) throw new Error("Não foi possível medir a posição estática do pulso");
-    return { x: matrix.e, y: matrix.f };
-  });
-  const first = await position();
-  await page.waitForTimeout(850);
-  expect(await position()).toEqual(first);
+test("textos retirados pela Glaucia não aparecem em nenhuma página", async ({ page }) => {
+  for (const path of ["/", "/kit", ...serviceSlugs.map((slug) => `/servicos/${slug}`), ...kitSlugs.map((slug) => `/kit/${slug}`)]) {
+    await page.goto(path);
+    const text = `${await page.title()} ${await page.locator("body").innerText()} ${await page.locator('meta[name="description"]').getAttribute("content")}`;
+    expect(text, path).not.toMatch(/biorresson|escuta|enfermagem integrativa|enfermeira integrativa/i);
+    expect(text, path).toContain("As práticas integrativas são complementares e não substituem diagnóstico");
+    expect(text, path).toContain("COREN-SP 101464");
+  }
 });
 
-test("botão flutuante do WhatsApp é íntegro, acessível e responsivo", async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
+test("endereços atuais da produção estão no contato", async ({ page }) => {
   await page.goto("/");
-  const button = page.getByRole("link", { name: "Falar com Glaucia pelo WhatsApp" });
-  await expect(button).toHaveAttribute("title", "Falar com Glaucia pelo WhatsApp");
-  await expect(button).toHaveAttribute("target", "_blank");
-  await expect(button).toHaveAttribute("rel", "noopener noreferrer");
-  await expect(button).toHaveAttribute("href", /wa\.me\/5517996823466/);
-  await expect(button.locator("svg")).toHaveAttribute("focusable", "false");
-  await expect(button.locator("svg")).toHaveAttribute("aria-hidden", "true");
-
-  const tooltip = page.getByText("Falar pelo WhatsApp", { exact: true });
-  await expect(tooltip).toBeHidden();
-  await button.hover();
-  await expect(tooltip).toBeVisible();
-  await button.focus();
-  await expect(tooltip).toBeVisible();
-
-  const desktop = await button.evaluate((element) => {
-    const rect = element.getBoundingClientRect();
-    const icon = element.querySelector("svg")!.getBoundingClientRect();
-    return { height: rect.height, iconHeight: icon.height, iconWidth: icon.width, width: rect.width };
-  });
-  expect(desktop).toEqual({ height: 56, iconHeight: 29, iconWidth: 29, width: 56 });
-
-  await page.setViewportSize({ width: 360, height: 800 });
-  const mobile = await button.evaluate((element) => {
-    const rect = element.getBoundingClientRect();
-    const icon = element.querySelector("svg")!.getBoundingClientRect();
-    return {
-      bottom: rect.bottom,
-      height: rect.height,
-      iconHeight: icon.height,
-      iconWidth: icon.width,
-      right: rect.right,
-      width: rect.width,
-    };
-  });
-  expect(mobile.height).toBe(52);
-  expect(mobile.width).toBe(52);
-  expect(mobile.iconHeight).toBe(27);
-  expect(mobile.iconWidth).toBe(27);
-  expect(mobile.right).toBeLessThanOrEqual(360);
-  expect(mobile.bottom).toBeLessThanOrEqual(800);
+  const contact = page.locator("#contato");
+  await expect(contact).toContainText("Rua Dr. Presciliano Pinto, 1693 — Boa Vista");
+  await expect(contact).toContainText("Centro (em reforma)");
 });
 
-test("páginas-chave respondem sem overflow em 360, 768, 1440 e 1920 px", async ({ page }) => {
-  for (const width of [360, 768, 1440, 1920]) {
+for (const width of [360, 768, 1440, 1920]) {
+  test(`páginas-chave respondem sem overflow em ${width} px`, async ({ page }) => {
     await page.setViewportSize({ width, height: width === 360 ? 800 : 900 });
-    for (const path of ["/", "/kit", "/kit/kit-acalmamento", "/servicos/consulta-integrativa"]) {
+    for (const path of keyPaths) {
       await page.goto(path);
       const dimensions = await page.evaluate(() => ({
         client: document.documentElement.clientWidth,
@@ -343,33 +276,15 @@ test("páginas-chave respondem sem overflow em 360, 768, 1440 e 1920 px", async 
 
     await page.goto("/");
     const menuButton = page.getByRole("button", { name: "Abrir menu" });
-    if (width <= 820) await expect(menuButton).toBeVisible();
+    if (width <= 960) await expect(menuButton).toBeVisible();
     else await expect(menuButton).toBeHidden();
-  }
-});
+  });
+}
 
-test("escutá-lo permanece unido sem provocar overflow", async ({ page }) => {
-  for (const width of [360, 768, 1440, 1920]) {
+for (const width of [360, 768, 1440, 1920]) {
+  test(`escala tipográfica atende aos mínimos e não corta títulos ou botões em ${width} px`, async ({ page }) => {
     await page.setViewportSize({ width, height: width === 360 ? 800 : 900 });
-    await page.goto("/servicos/consulta-integrativa");
-    const word = page.getByText("escutá-lo?", { exact: true });
-    await expect(word).toBeVisible();
-    const metrics = await word.evaluate((element) => {
-      const rect = element.getBoundingClientRect();
-      return {
-        right: rect.right,
-        whiteSpace: getComputedStyle(element).whiteSpace,
-      };
-    });
-    expect(metrics.whiteSpace, `${width}px`).toBe("nowrap");
-    expect(metrics.right, `${width}px`).toBeLessThanOrEqual(width);
-  }
-});
-
-test("escala tipográfica atende aos mínimos e não corta títulos ou botões", async ({ page }) => {
-  for (const width of [360, 768, 1440, 1920]) {
-    await page.setViewportSize({ width, height: width === 360 ? 800 : 900 });
-    for (const path of ["/", "/servicos/consulta-integrativa", "/kit", "/kit/kit-acalmamento"]) {
+    for (const path of keyPaths) {
       await page.goto(path);
       const audit = await page.evaluate(({ viewportWidth }) => {
         const visible = (element: Element) => {
@@ -384,13 +299,13 @@ test("escala tipográfica atende aos mínimos e não corta títulos ou botões",
           return [...element.childNodes].some((node) => node.nodeType === Node.TEXT_NODE && node.textContent?.trim());
         });
         const undersized = textElements
-          .filter((element) => px(getComputedStyle(element).fontSize) < 15)
+          .filter((element) => px(getComputedStyle(element).fontSize) < 17)
           .map(label);
         const lightParagraphs = [...document.querySelectorAll("p")]
           .filter(visible)
           .filter((element) => Number(getComputedStyle(element).fontWeight) < 400)
           .map(label);
-        const paragraphLineHeights = [...document.querySelectorAll("p")]
+        const paragraphLineHeights = [...document.querySelectorAll("p:not([data-display])")]
           .filter(visible)
           .map((element) => {
             const style = getComputedStyle(element);
@@ -414,32 +329,33 @@ test("escala tipográfica atende aos mínimos e não corta títulos ou botões",
         return { bodySize, buttonSizes, cardTitleSizes, clipped, footerSizes, lightParagraphs, paragraphLineHeights, undersized };
       }, { viewportWidth: width });
 
-      expect(audit.bodySize, `${path} em ${width}px`).toBeGreaterThanOrEqual(width <= 820 ? 17 : 18);
+      expect(audit.bodySize, `${path} em ${width}px`).toBeGreaterThanOrEqual(17);
       expect(audit.undersized, `${path} em ${width}px`).toEqual([]);
       expect(audit.lightParagraphs, `${path} em ${width}px`).toEqual([]);
       expect(audit.paragraphLineHeights, `${path} em ${width}px`).toEqual([]);
       expect(audit.clipped, `${path} em ${width}px`).toEqual([]);
-      expect(audit.footerSizes.every((size) => size >= 16), `${path} em ${width}px`).toBe(true);
-      expect(audit.buttonSizes.every((size) => size >= 15), `${path} em ${width}px`).toBe(true);
+      expect(audit.footerSizes.every((size) => size >= 17), `${path} em ${width}px`).toBe(true);
+      expect(audit.buttonSizes.every((size) => size >= 17), `${path} em ${width}px`).toBe(true);
       expect(audit.cardTitleSizes.every((size) => size >= 21 && size <= 23), `${path} em ${width}px`).toBe(true);
     }
-  }
-});
+  });
+}
 
-test("páginas-chave não têm violações Axe sérias ou críticas", async ({ page }) => {
-  for (const width of [360, 768, 1440, 1920]) {
+for (const width of [360, 768, 1440, 1920]) {
+  test(`páginas-chave não têm violações Axe sérias ou críticas em ${width} px`, async ({ page }) => {
+    test.setTimeout(90_000); // sete páginas analisadas por largura
     await page.setViewportSize({ width, height: width === 360 ? 800 : 900 });
-    for (const path of ["/", "/kit", "/kit/kit-acalmamento", "/servicos/consulta-integrativa"]) {
+    for (const path of keyPaths) {
       await page.goto(path);
       const result = await new AxeBuilder({ page }).analyze();
       const blocking = result.violations.filter((violation) => ["serious", "critical"].includes(violation.impact ?? ""));
       expect(blocking, `${path} em ${width}px: ${blocking.map((item) => item.id).join(", ")}`).toEqual([]);
     }
-  }
-});
+  });
+}
 
 test("links internos das páginas-chave não retornam erro", async ({ page, request }) => {
-  for (const path of ["/", "/kit", "/kit/kit-acalmamento"]) {
+  for (const path of keyPaths) {
     await page.goto(path);
     const hrefs = await page.locator('a[href^="/"]').evaluateAll((anchors) =>
       [...new Set(anchors.map((anchor) => (anchor as HTMLAnchorElement).getAttribute("href")!).filter(Boolean))],

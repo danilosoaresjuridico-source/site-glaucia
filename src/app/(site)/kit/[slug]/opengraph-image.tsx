@@ -15,11 +15,11 @@ export default async function KitOpenGraphImage({ params }: { params: Promise<{ 
 
   return new ImageResponse(
     (
-      <div style={{ alignItems: "center", background: kit.cor_primaria, color: "#1A4A3A", display: "flex", height: "100%", justifyContent: "center", padding: "72px", width: "100%" }}>
+      <div style={{ alignItems: "center", background: kit.cor_primaria, color: "#1a1216", display: "flex", height: "100%", justifyContent: "center", padding: "72px", width: "100%" }}>
         <div style={{ alignItems: "center", display: "flex", flexDirection: "column", maxWidth: 980, textAlign: "center" }}>
-          <span style={{ border: "2px solid #1A4A3A", borderRadius: 999, fontSize: 22, letterSpacing: 5, padding: "10px 24px", textTransform: "uppercase" }}>{kit.status === "ativo" ? "Disponível" : "Em breve"}</span>
-          <strong style={{ fontFamily: "serif", fontSize: 82, fontWeight: 500, lineHeight: 1.05, marginTop: 30 }}>{kit.nome}</strong>
-          <span style={{ fontFamily: "serif", fontSize: 36, fontStyle: "italic", marginTop: 28 }}>“{kit.frase_curta}”</span>
+          <span style={{ fontSize: 28 }}>{kit.status === "ativo" ? "Disponível" : "Em breve"}</span>
+          <strong style={{ fontSize: 82, fontWeight: 500, lineHeight: 1.05, marginTop: 30 }}>{kit.nome}</strong>
+          <span style={{ fontSize: 36, marginTop: 28 }}>“{kit.frase_curta}”</span>
         </div>
       </div>
     ),

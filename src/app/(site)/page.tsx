@@ -1,224 +1,255 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { FrequencyFlow } from "@/components/decorative/frequency-flow";
 import { InstagramIcon } from "@/components/icons/instagram-icon";
 import { WhatsAppIcon } from "@/components/icons/whatsapp-icon";
 import { JsonLd } from "@/components/seo/json-ld";
-import { services } from "@/content/services";
+import {
+  about,
+  address,
+  addressUnderRenovation,
+  consulta,
+  credentials,
+  heroLead,
+  hours,
+  kitsIntro,
+  mapsUrl,
+  otherServices,
+  practice,
+  steps,
+} from "@/content/home";
 import { site } from "@/lib/site";
-import styles from "./page.module.css";
+import s from "./page.module.css";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-const posts = [
-  ["O que é o campo bioinformacional?", "Uma introdução acessível à leitura de campo e ao papel do mapeamento na prática integrativa."],
-  ["PICS: o que a ciência já reconhece", "Como as Práticas Integrativas e Complementares se consolidaram no cuidado em saúde no Brasil."],
-  ["Água vitalizada e detoxificação", "Entenda a proposta da água vitalizada e o conceito de modulação do terreno biológico."],
-];
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      name: "Glaucia Soares",
+      jobTitle: "Terapeuta de Saúde Integrativa",
+      identifier: "COREN-SP 101464",
+      url: site.url,
+      sameAs: [site.instagram],
+    },
+    {
+      "@type": "ProfessionalService",
+      name: "Glaucia Soares — Saúde Integrativa",
+      url: site.url,
+      telephone: "+55 17 99682-3466",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Rua Dr. Presciliano Pinto, 1693",
+        addressLocality: "São José do Rio Preto",
+        addressRegion: "SP",
+        addressCountry: "BR",
+      },
+    },
+  ],
+};
 
 export default function HomePage() {
   return (
     <main id="conteudo-principal">
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@graph": [
-            {
-              "@type": "Person",
-              name: "Glaucia Soares",
-              jobTitle: "Enfermeira",
-              identifier: "COREN-SP 101464",
-              url: site.url,
-              sameAs: [site.instagram],
-            },
-            {
-              "@type": "ProfessionalService",
-              name: "Glaucia Soares — Enfermagem Integrativa",
-              url: site.url,
-              telephone: "+55 17 99682-3466",
-              address: {
-                "@type": "PostalAddress",
-                streetAddress: "Rua Dr. Presciliano Pinto, 1693",
-                addressLocality: "São José do Rio Preto",
-                addressRegion: "SP",
-                addressCountry: "BR",
-              },
-            },
-          ],
-        }}
-      />
+      <JsonLd data={structuredData} />
+      {/* 1 — Abertura imersiva */}
+      <section className={s.hero}>
+        <div className={s.heroPhoto}>
+          <Image
+            src="/images/site/glaucia-poltrona.jpg"
+            alt="Glaucia Soares, terapeuta de Saúde Integrativa, sorrindo"
+            fill
+            priority
+            sizes="(max-width: 960px) 100vw, 52vw"
+          />
+        </div>
+        <div className={s.heroCopy}>
+          <p className={s.place}>Saúde Integrativa — São José do Rio Preto</p>
+          <h1 className={s.heroTitle}>
+            <span className={s.titleLine}>O sintoma é o sinal.</span>{" "}
+            <span className={s.titleLine}>O cuidado começa pela origem.</span>
+          </h1>
+          <p className={s.lead}>{heroLead}</p>
+          <div className="actions">
+            <a className="button button-primary" href={site.whatsappBooking} target="_blank" rel="noopener noreferrer">
+              <WhatsAppIcon />
+              <span>Quero agendar minha consulta</span>
+            </a>
+            <a className="button button-ghost" href="#como-funciona">Como funciona</a>
+          </div>
+        </div>
+      </section>
 
-      <header className={styles.hero} id="inicio">
-        <div className={`container ${styles.heroGrid}`}>
+      {/* 2 — Porta de entrada */}
+      <section className={s.consulta} id="consulta" aria-labelledby="consulta-titulo">
+        <div className={s.consultaInner}>
+          <p className={s.big} data-display>
+            60<span>–</span>90
+            <small>minutos dedicados só a você</small>
+          </p>
           <div>
-            <p className="eyebrow">Enfermagem Integrativa · São José do Rio Preto</p>
-            <h1>
-              O cuidado que escuta o corpo <em>além dos sintomas</em>
-            </h1>
-            <p className={styles.lead}>
-              Consulta integrativa personalizada que une a Enfermagem clássica às Práticas Integrativas e Complementares em Saúde — com análise bioinformacional, biorressonância e modulação do terreno biológico para promover equilíbrio e <span className="no-break">bem-estar</span>.
+            <p className={s.mark}>A porta de entrada</p>
+            <h2 id="consulta-titulo" className={s.h2}>{consulta.title}</h2>
+            <p className={s.body}>{consulta.intro}</p>
+            <div className="actions">
+              <a className="button button-primary" href={consulta.whatsappUrl} target="_blank" rel="noopener noreferrer">
+                <WhatsAppIcon />
+                <span>Agendar minha consulta</span>
+              </a>
+              <Link className="button button-ghost" href={`/servicos/${consulta.slug}`}>Ler mais</Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3 — Como funciona */}
+      <section className={`${s.steps} on-light`} id="como-funciona" aria-labelledby="como-titulo">
+        <div className="container">
+          <h2 id="como-titulo" className={s.h2}>Três passos até o seu plano de cuidado</h2>
+          <ol className={s.stepList}>
+            {steps.map((step, index) => (
+              <li key={step.title}>
+                <span className={s.stepNum} aria-hidden="true">{`0${index + 1}`}</span>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* 4 — Cuidados */}
+      <section className={s.index} id="servicos" aria-labelledby="cuidados-titulo">
+        <div className="container">
+          <div className={s.indexHead}>
+            <h2 id="cuidados-titulo" className={s.h2}>Cada desequilíbrio pede um caminho</h2>
+            <p className={s.body}>
+              Depois da consulta, o seu plano pode reunir estes recursos, na ordem que a avaliação mostrar que o seu organismo precisa.
             </p>
-            <div className={styles.actions}>
-              <a className="button button-primary" href="https://wa.me/5517996823466?text=Ol%C3%A1%2C%20Glaucia!%20Gostaria%20de%20agendar%20uma%20consulta%20integrativa." target="_blank" rel="noopener noreferrer">
-                Agendar pelo WhatsApp
-              </a>
-              <a className="button button-secondary" href="#servicos">
-                Conhecer os serviços
-              </a>
-            </div>
           </div>
-          <div className={styles.heroImage}>
-            <Image src="/images/site/glaucia-hero.jpg" alt="Glaucia Soares, Enfermeira Integrativa, sorrindo" width={880} height={936} priority sizes="(max-width: 820px) 320px, 42vw" />
-          </div>
-        </div>
-      </header>
-
-      <FrequencyFlow />
-
-      <section className={styles.section} id="sobre">
-        <div className={`container ${styles.aboutGrid}`}>
-          <div className={styles.aboutImage}>
-            <Image src="/images/site/glaucia-retrato.jpg" alt="Retrato de Glaucia Soares em preto e branco" width={820} height={872} sizes="(max-width: 820px) 360px, 45vw" />
-          </div>
-          <div className={styles.aboutCopy}>
-            <p className="eyebrow">Sobre</p>
-            <h2>Glaucia Soares</h2>
-            <p>Enfermeira com atuação clínica consolidada e especialização em Práticas Integrativas e Complementares em Saúde (PICS), Glaucia <span className="no-break">dedica-se</span> a um modelo de cuidado que enxerga a pessoa por inteiro, considerando corpo, mente e campo energético.</p>
-            <p>Em sua clínica no centro de São José do Rio Preto, integra a escuta atenta da Enfermagem clássica a tecnologias de análise biofísica e bioenergética, construindo protocolos personalizados de reequilíbrio e promoção da saúde.</p>
-            <div className={styles.credentials}>
-              <span className={styles.credential}>Enfermeira · COREN 101464</span>
-              <span className={styles.credential}>Especialista em PICS</span>
-              <span className={styles.credential}>Biofísica Aplicada à Saúde</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className={`${styles.section} ${styles.sectionAlt}`} id="servicos">
-        <div className="container">
-          <div className={styles.sectionHeader}>
-            <p className="eyebrow">Serviços</p>
-            <h2>Um cuidado, muitas dimensões</h2>
-            <p>Cada atendimento parte de uma anamnese cuidadosa e evolui para o protocolo mais adequado ao seu momento.</p>
-          </div>
-          <div className={styles.cards}>
-            {services.map((service) => (
-              <Link className={styles.card} href={`/servicos/${service.slug}`} key={service.slug}>
-                <span className={styles.tag}>{service.eyebrow}</span>
-                <h3>{service.cardTitle ?? service.title}</h3>
-                <p>{service.cardDescription}</p>
-                <span className={styles.more}>Conhecer →</span>
-              </Link>
+          <ul className={s.indexList}>
+            {otherServices.map((service) => (
+              <li key={service.slug}>
+                <Link href={`/servicos/${service.slug}`} className={s.indexRow}>
+                  <span className={s.indexKind}>{service.kind}</span>
+                  <span className={s.indexTitle}>{service.title}</span>
+                  <span className={s.indexDesc}>{service.description}</span>
+                </Link>
+              </li>
             ))}
-          </div>
-          <div className={styles.practice}>
-            <Image src="/images/site/glaucia-equipamento.jpg" alt="Glaucia Soares apresentando um equipamento de biorressonância eletrônica" width={864} height={1184} sizes="(max-width: 820px) 100vw, 50vw" />
-            <div className={styles.practiceCopy}>
-              <p className="eyebrow">Na prática</p>
-              <h3>Tecnologia a serviço da escuta</h3>
-              <p>Os equipamentos de análise biofísica — da biorressonância eletrônica à leitura bioinformacional — não substituem o olhar clínico: ampliam a capacidade de compreender padrões de desequilíbrio e de acompanhar a evolução de cada protocolo.</p>
-              <p>Cada leitura é interpretada à luz da anamnese e do contexto de vida de quem está sendo cuidado.</p>
-            </div>
-          </div>
-          <div className={styles.note}>
-            As práticas integrativas oferecidas são <strong>complementares</strong> e não substituem diagnóstico, tratamento ou acompanhamento médico. Todo cuidado é conduzido dentro do escopo legal da Enfermagem e das PICS reconhecidas.
-          </div>
-          <div className={styles.kitIntro}>
-            <div>
-              <p className="eyebrow">Kits Frequenciais</p>
-              <h3>De que você precisa hoje?</h3>
-              <p>Sete territórios emocionais e recursos digitais de autocuidado simbólico e integrativo para apoiar pausa, presença e reorganização interna.</p>
-            </div>
-            <Link className="button button-primary" href="/kit">Conhecer os kits</Link>
-          </div>
+          </ul>
         </div>
       </section>
 
-      <section className={styles.philosophy} aria-label="Filosofia de cuidado">
-        <div className={`container ${styles.philosophyGrid}`}>
-          <Image src="/images/site/glaucia-perfil.jpg" alt="Glaucia Soares em retrato de perfil, preto e branco" width={820} height={1123} sizes="(max-width: 820px) 100vw, 40vw" />
-          <div className={styles.quote}>
-            <blockquote>“Cuidar é enxergar a pessoa por inteiro — o que ela sente, o que ela vive e o que o seu campo silenciosamente comunica.”</blockquote>
-            <cite>Glaucia Soares · Enfermeira Integrativa</cite>
-          </div>
+      {/* 5 — Glaucia */}
+      <section className={`${s.about} on-light`} id="sobre" aria-labelledby="glaucia-titulo">
+        <div className={s.aboutPhoto}>
+          <Image
+            src="/images/site/glaucia-perfil.jpg"
+            alt="Glaucia Soares em retrato de perfil, preto e branco"
+            fill
+            sizes="(max-width: 960px) 100vw, 45vw"
+          />
         </div>
-      </section>
-
-      <section className={`${styles.section} ${styles.sectionDark}`} id="blog">
-        <div className="container">
-          <div className={styles.sectionHeader}>
-            <p className="eyebrow">Blog</p>
-            <h2>Saúde Integrativa em pauta</h2>
-            <p>Artigos, notícias e novidades sobre PICS, bioenergética e o universo do cuidado integral.</p>
-          </div>
-          <div className={styles.cards}>
-            {posts.map(([title, description]) => (
-              <article className={styles.post} key={title}>
-                <span className={styles.postDate}>Em breve</span>
-                <h3>{title}</h3>
-                <p>{description}</p>
-              </article>
+        <div className={s.aboutCopy}>
+          <h2 id="glaucia-titulo" className={s.h2}>Glaucia Soares</h2>
+          <p className={s.aboutLead} data-display>{about[0]}</p>
+          <p className={s.body}>{about[1]}</p>
+          <ul className={s.creds}>
+            {credentials.map((item) => (
+              <li key={item}>{item}</li>
             ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* 6 — Tecnologia */}
+      <section className={s.practice} aria-labelledby="pratica-titulo">
+        <div className={s.practiceInner}>
+          <div>
+            <h2 id="pratica-titulo" className={s.h2}>{practice.title}</h2>
+            {practice.paragraphs.map((paragraph) => (
+              <p key={paragraph} className={s.body}>{paragraph}</p>
+            ))}
+            <div className="actions">
+              <a className="button button-primary" href={site.whatsappBooking} target="_blank" rel="noopener noreferrer">
+                <WhatsAppIcon />
+                <span>{practice.cta}</span>
+              </a>
+            </div>
+          </div>
+          <div className={s.practicePhoto}>
+            <Image
+              src="/images/site/glaucia-retrato.jpg"
+              alt="Retrato de Glaucia Soares em preto e branco, com a mão no rosto"
+              width={820}
+              height={872}
+              sizes="(max-width: 960px) 90vw, 36vw"
+            />
           </div>
         </div>
       </section>
 
-      <section className={styles.section} id="contato">
+      {/* 7 — Kits */}
+      <section className={`${s.kits} on-light`} aria-labelledby="kits-titulo">
         <div className="container">
-          <div className={styles.sectionHeader}>
-            <p className="eyebrow">Contato</p>
-            <h2>Agende seu atendimento</h2>
-          </div>
-          <div className={styles.contactGrid}>
-            <div>
-              <div className={styles.contactItem}>
-                <p className={styles.contactLabel}>WhatsApp</p>
-                <a className={styles.contactSocialLink} data-contact-link="whatsapp" href={site.whatsapp} target="_blank" rel="noopener noreferrer">
-                  <WhatsAppIcon className={styles.contactSocialIcon} />
-                  <span>(17) 99682-3466</span>
-                </a>
-              </div>
-              <div className={styles.contactItem}>
-                <p className={styles.contactLabel}>Instagram</p>
-                <a className={styles.contactSocialLink} data-contact-link="instagram" href={site.instagram} target="_blank" rel="noopener noreferrer">
-                  <InstagramIcon className={styles.contactSocialIcon} />
-                  <span>@terapiaglau</span>
-                </a>
-              </div>
-              <div className={styles.contactItem}>
-                <p className={styles.contactLabel}>Endereço</p>
-                <a href="https://www.google.com/maps/search/?api=1&query=Rua+Dr.+Presciliano+Pinto+1693+S%C3%A3o+Jos%C3%A9+do+Rio+Preto" target="_blank" rel="noopener noreferrer">
-                  Rua Dr. Presciliano Pinto, 1693 — Boa Vista<br />São José do Rio Preto/SP
-                </a>
-                <p>Edifício Calil Buchala, Sala 122<br />Rua Voluntários de São Paulo, 3180 — Centro (em reforma)</p>
-              </div>
-              <div className={styles.contactItem}>
-                <p className={styles.contactLabel}>Horário de atendimento</p>
-                <p>Tardes, mediante agendamento</p>
-              </div>
-            </div>
-            <div className={styles.map}>
-              <iframe title="Mapa — localização da clínica" loading="lazy" referrerPolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Rua+Dr.+Presciliano+Pinto,+1693,+São+José+do+Rio+Preto+-+SP&output=embed" />
-            </div>
+          <p className={s.mark}>{kitsIntro.title}</p>
+          <h2 id="kits-titulo" className={s.kitsTitle}>{kitsIntro.question}</h2>
+          <p className={s.body}>{kitsIntro.text}</p>
+          <div className="actions">
+            <Link className="button button-ghost" href="/kit">Conhecer os kits</Link>
           </div>
         </div>
       </section>
 
-      <a
-        aria-label="Falar com Glaucia pelo WhatsApp"
-        className={styles.whatsapp}
-        href="https://wa.me/5517996823466?text=Ol%C3%A1%2C%20Glaucia!%20Gostaria%20de%20agendar%20uma%20consulta%20integrativa."
-        rel="noopener noreferrer"
-        target="_blank"
-        title="Falar com Glaucia pelo WhatsApp"
-      >
-        <WhatsAppIcon className={styles.whatsappIcon} />
-        <span className="visually-hidden">Falar com Glaucia pelo WhatsApp</span>
-        <span aria-hidden="true" className={styles.whatsappTooltip}>Falar pelo WhatsApp</span>
-      </a>
+      {/* 8 — Contato */}
+      <section className={s.contact} id="contato" aria-labelledby="contato-titulo">
+        <div className={s.contactPhoto}>
+          <Image
+            src="/images/site/glaucia-mesa.jpg"
+            alt="Glaucia Soares sorrindo, sentada à mesa do consultório"
+            fill
+            sizes="(max-width: 960px) 100vw, 45vw"
+          />
+        </div>
+        <div className={`container ${s.contactInner}`}>
+          <h2 id="contato-titulo" className={s.contactTitle}>Vamos começar pela origem?</h2>
+          <a className={s.phone} data-contact-link="whatsapp" href={site.whatsappBooking} target="_blank" rel="noopener noreferrer">
+            <WhatsAppIcon className={s.phoneIcon} />
+            <span>{site.phone}</span>
+          </a>
+          <div className={s.contactGrid}>
+            <div>
+              <h3>Endereço</h3>
+              <a href={mapsUrl} target="_blank" rel="noopener noreferrer">
+                {address.map((line) => (
+                  <span key={line}>{line}</span>
+                ))}
+              </a>
+              <p className={s.renovation}>
+                {addressUnderRenovation.map((line) => (
+                  <span key={line}>{line}</span>
+                ))}
+              </p>
+            </div>
+            <div>
+              <h3>Horário</h3>
+              <p>{hours}</p>
+            </div>
+            <div>
+              <h3>Instagram</h3>
+              <a href={site.instagram} target="_blank" rel="noopener noreferrer" className={s.inline} data-contact-link="instagram">
+                <InstagramIcon className={s.icon} />
+                <span>{site.instagramHandle}</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
   );
 }

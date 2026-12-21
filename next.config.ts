@@ -4,6 +4,9 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   async redirects() {
     return [
+      // Links de prévia já compartilhados durante a escolha do layout.
+      { source: "/proposta-a", destination: "/", permanent: false },
+      { source: "/proposta-b", destination: "/", permanent: false },
       { source: "/index.html", destination: "/", permanent: true },
       {
         source: "/servico-consulta-integrativa.html",

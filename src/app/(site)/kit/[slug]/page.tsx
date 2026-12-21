@@ -106,9 +106,8 @@ export default async function KitDetailPage({ params }: { params: Promise<{ slug
         </div>
       </header>
 
-      <section className={styles.detailContent} aria-labelledby="how-it-works">
+      <section className={`${styles.detailContent} on-light`} aria-labelledby="how-it-works">
         <div className="container">
-          <p className="eyebrow">Como funciona</p>
           <h2 id="how-it-works">Quatro elementos, três minutos por dia</h2>
           <div className={styles.contentGrid}>
             {elements.map(([title, description]) => (

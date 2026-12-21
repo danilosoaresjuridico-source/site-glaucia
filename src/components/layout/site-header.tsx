@@ -2,33 +2,38 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { WhatsAppIcon } from "@/components/icons/whatsapp-icon";
+import { site } from "@/lib/site";
 import styles from "./site-header.module.css";
 
 const links = [
-  ["Sobre", "/#sobre"],
-  ["Serviços", "/#servicos"],
+  ["Consulta", "/#consulta"],
+  ["Cuidados", "/#servicos"],
   ["Kits", "/kit"],
-  ["Blog", "/#blog"],
+  ["Glaucia", "/#sobre"],
   ["Contato", "/#contato"],
 ] as const;
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
 
-  function closeMenu(restoreFocus = false) {
-    setOpen(false);
-    if (restoreFocus) {
-      requestAnimationFrame(() => buttonRef.current?.focus());
-    }
-  }
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     document.body.classList.toggle("menu-open", open);
     if (!open) return;
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") closeMenu(true);
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      requestAnimationFrame(() => buttonRef.current?.focus());
     };
 
     window.addEventListener("keydown", onKeyDown);
@@ -38,11 +43,12 @@ export function SiteHeader() {
     };
   }, [open]);
 
+  const close = () => setOpen(false);
+
   return (
-    <header className={styles.header}>
-      <Link className={styles.logo} href="/" onClick={() => closeMenu()}>
-        Glaucia <em>Soares</em>
-        <small>Práticas Integrativas em Saúde</small>
+    <header className={`${styles.header} ${scrolled ? styles.scrolled : ""}`}>
+      <Link className={styles.logo} href="/" onClick={close}>
+        Glaucia Soares
       </Link>
       <button
         ref={buttonRef}
@@ -57,30 +63,18 @@ export function SiteHeader() {
         <span />
         <span />
       </button>
-      <nav aria-label="Navegação principal">
-        <ul
-          id="site-navigation"
-          className={`${styles.nav} ${open ? styles.navOpen : ""}`}
-        >
+      <nav id="site-navigation" aria-label="Navegação principal" className={`${styles.nav} ${open ? styles.navOpen : ""}`}>
+        <ul className={styles.links}>
           {links.map(([label, href]) => (
             <li key={href}>
-              <Link href={href} onClick={() => closeMenu()}>
-                {label}
-              </Link>
+              <Link href={href} onClick={close}>{label}</Link>
             </li>
           ))}
-          <li>
-            <a
-              className={styles.cta}
-              href="https://wa.me/5517996823466?text=Ol%C3%A1%2C%20Glaucia!%20Gostaria%20de%20agendar%20uma%20consulta%20integrativa."
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => closeMenu()}
-            >
-              Agendar consulta
-            </a>
-          </li>
         </ul>
+        <a className="button button-primary" href={site.whatsappBooking} target="_blank" rel="noopener noreferrer" onClick={close}>
+          <WhatsAppIcon />
+          <span>Agendar</span>
+        </a>
       </nav>
     </header>
   );

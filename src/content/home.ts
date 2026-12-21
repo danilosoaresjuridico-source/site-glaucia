@@ -1,25 +1,12 @@
-import type { Metadata } from "next";
 import { services } from "@/content/services";
 
-/** Facts come from the live site; wording rewritten to persuade. No new claims, numbers or testimonials. */
+/** Textos da página inicial. Fatos vêm do site original: não acrescentar números, promessas ou depoimentos. */
 
-export const proposalDescription =
-  "O sintoma é o sinal. O cuidado começa pela origem. Prévia do novo site de Glaucia Soares, Saúde Integrativa em São José do Rio Preto.";
-
-export const proposalMetadata: Metadata = {
-  robots: { index: false, follow: false },
-};
-
-export const whatsappBooking =
-  "https://wa.me/5517996823466?text=Ol%C3%A1%2C%20Glaucia!%20Gostaria%20de%20agendar%20uma%20consulta%20integrativa.";
-
-export const phone = "(17) 99682-3466";
-export const instagramHandle = "@terapiaglau";
-export const instagramUrl = "https://instagram.com/terapiaglau";
 export const mapsUrl =
-  "https://www.google.com/maps/search/?api=1&query=Rua+Volunt%C3%A1rios+de+S%C3%A3o+Paulo+3180+S%C3%A3o+Jos%C3%A9+do+Rio+Preto";
+  "https://www.google.com/maps/search/?api=1&query=Rua+Dr.+Presciliano+Pinto+1693+S%C3%A3o+Jos%C3%A9+do+Rio+Preto";
 
-export const address = ["Edifício Calil Buchala, Sala 122", "Rua Voluntários de São Paulo, 3180 — Centro", "São José do Rio Preto/SP"];
+export const address = ["Rua Dr. Presciliano Pinto, 1693 — Boa Vista", "São José do Rio Preto/SP"];
+export const addressUnderRenovation = ["Edifício Calil Buchala, Sala 122", "Rua Voluntários de São Paulo, 3180 — Centro (em reforma)"];
 export const hours = "Tardes, mediante agendamento";
 
 export const heroLead =
@@ -29,7 +16,7 @@ export const credentials = ["Terapeuta de Saúde Integrativa", "Especialista em 
 
 export const about = [
   "Terapeuta de saúde integrativa, especialista em Práticas Integrativas e Complementares em Saúde e em Biofísica Aplicada à Saúde, Glaucia enxerga a pessoa por inteiro: corpo, mente e campo energético.",
-  "Na clínica no centro de São José do Rio Preto, ela realiza a Avaliação Biofísica Avançada e o mapeamento bioinformacional, que revelam quais sistemas do seu organismo pedem mais atenção, e em que ordem. A partir disso, monta um protocolo de reequilíbrio feito para você, e não um roteiro igual para todo mundo.",
+  "Na clínica, em São José do Rio Preto, ela realiza a Avaliação Biofísica Avançada e o mapeamento bioinformacional, que revelam quais sistemas do seu organismo pedem mais atenção, e em que ordem. A partir disso, monta um protocolo de reequilíbrio feito para você, e não um roteiro igual para todo mundo.",
 ];
 
 export const practice = {
@@ -50,11 +37,10 @@ export const kitsIntro = {
 export const legalNotice =
   "As práticas integrativas são complementares e não substituem diagnóstico, tratamento ou acompanhamento médico. Todo cuidado é conduzido dentro do escopo legal da Enfermagem e das PICS reconhecidas.";
 
-/** Steps rewritten from the Consulta Integrativa page (same facts, shorter form). */
 export const steps = [
   {
     title: "Você manda uma mensagem",
-    text: "Pelo WhatsApp, você escolhe um horário à tarde na clínica, no centro de São José do Rio Preto. Simples assim.",
+    text: "Pelo WhatsApp, você escolhe um horário à tarde na clínica, em São José do Rio Preto. Simples assim.",
   },
   {
     title: "Você conta a sua história",
@@ -73,7 +59,6 @@ export const consulta = {
   title: consultaService.title,
   intro:
     "Você sente que o seu corpo vem dando sinais, mas nenhuma avaliação isolada parece enxergar o quadro completo? É aqui que tudo começa. Sua história, seus hábitos e seus sinais são lidos em conjunto, até ficar claro onde está a sobrecarga e por onde começar a cuidar.",
-  facts: ["60 a 90 minutos dedicados só a você", "Anamnese estruturada antes do encontro", "Estratégia de cuidado sob medida"],
   whatsappUrl: consultaService.whatsappUrl,
 };
 

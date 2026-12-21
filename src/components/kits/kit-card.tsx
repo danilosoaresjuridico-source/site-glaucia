@@ -29,7 +29,7 @@ export function KitCard({ kit }: { kit: KitCatalogItem }) {
           <span className={styles.badge}>{kit.status === "ativo" ? "Disponível" : "Em breve"}</span>
           <h3>{kit.nome}</h3>
           <p className={styles.cardPhrase}>“{kit.frase_curta}”</p>
-          <span className={styles.cardLink}>{kit.status === "ativo" ? "Conhecer o kit" : "Conhecer o território"} →</span>
+          <span className={styles.cardLink}>{kit.status === "ativo" ? "Conhecer o kit" : "Conhecer o território"}</span>
         </div>
       </Link>
     </KitCardView>

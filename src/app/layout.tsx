@@ -1,27 +1,17 @@
-import type { Metadata } from "next";
-import { Cormorant_Garamond, Jost } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Fraunces, Hanken_Grotesk } from "next/font/google";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  weight: ["400", "500", "600"],
-  variable: "--font-cormorant",
-  display: "swap",
-});
+const fraunces = Fraunces({ subsets: ["latin"], axes: ["SOFT", "opsz"], variable: "--font-fraunces", display: "swap" });
+const hanken = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken", display: "swap" });
 
-const jost = Jost({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  variable: "--font-jost",
-  display: "swap",
-});
+export const viewport: Viewport = { themeColor: "#1a1216" };
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Glaucia Soares — Enfermagem Integrativa | São José do Rio Preto",
+    default: "Glaucia Soares — Saúde Integrativa | São José do Rio Preto",
     template: "%s | Glaucia Soares",
   },
   description: site.description,
@@ -43,7 +33,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="pt-BR" className={`${cormorant.variable} ${jost.variable}`}>
+    <html lang="pt-BR" className={`${fraunces.variable} ${hanken.variable}`}>
       <body>
         <a className="skip-link" href="#conteudo-principal">
           Pular para o conteúdo

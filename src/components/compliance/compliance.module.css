@@ -1,40 +1,28 @@
-.legal,
-.identity,
-.bridge {
-  border-radius: 18px;
-  margin-top: 2rem;
-}
-
 .legal {
-  background: var(--brand-sand);
-  border-left: 3px solid var(--brand-gold);
-  color: #3e4d44;
-  font-size: var(--type-legal);
-  line-height: var(--line-reading);
-  padding: 1.4rem 1.6rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 1.0625rem;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
 }
 
 .identity {
-  color: var(--brand-deep-green);
-  font-size: var(--type-ui);
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 600;
+  margin-top: 2.5rem;
 }
 
 .bridge {
-  background: var(--brand-deep-green);
-  color: var(--brand-light-sand);
-  padding: clamp(1.8rem, 5vw, 3rem);
-}
-
-.bridge p {
-  line-height: var(--line-reading);
+  --focus: var(--action);
+  background: var(--berry);
+  border-radius: 24px;
+  color: var(--cream);
+  margin-top: 2rem;
+  padding: clamp(1.8rem, 5vw, 3.5rem);
 }
 
 .bridge h2 {
-  font-size: clamp(1.8rem, 5vw, 2.6rem);
-  margin-bottom: 1rem;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  margin-bottom: 1.25rem;
 }
 
 .bridge p + p {
@@ -42,6 +30,6 @@
 }
 
 .bridge a {
-  color: #f0c87f;
-  font-weight: 500;
+  font-weight: 700;
+  text-underline-offset: 4px;
 }

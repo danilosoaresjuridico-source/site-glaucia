@@ -25,7 +25,7 @@ export default function KitMapPage() {
     <main id="conteudo-principal" className={styles.page}>
       <header className={styles.mapHero}>
         <div className="container">
-          <p className="eyebrow">Coleção de Kits Frequenciais</p>
+          <p className={styles.mark}>Coleção de Kits Frequenciais</p>
           <h1>De que você precisa hoje?</h1>
           <p className={styles.lead}>Sete territórios emocionais. Um kit para cada um.</p>
           <p className={styles.lead}>Cada Kit Frequencial reúne uma arte, uma frase, uma respiração e um pequeno ritual de três minutos — recursos digitais de autocuidado simbólico e integrativo, criados para apoiar pausa, presença e reorganização interna.</p>
@@ -33,9 +33,8 @@ export default function KitMapPage() {
         </div>
       </header>
 
-      <section className={styles.section} aria-labelledby="territories-title">
+      <section className={`${styles.section} on-light`} aria-labelledby="territories-title">
         <div className="container">
-          <p className="eyebrow">O mapa</p>
           <h2 id="territories-title">Os sete territórios</h2>
           <p className={styles.sectionIntro}>Sete estados, sete caminhos de volta.</p>
           <div className={styles.catalogGroup}>
@@ -66,15 +65,15 @@ export default function KitMapPage() {
         </div>
       </section>
 
-      <section className={`${styles.section} ${styles.signature}`} aria-labelledby="creator-title">
+      <section className={`${styles.section} ${styles.signature} on-light`} aria-labelledby="creator-title">
         <div className="container">
           <h2 id="creator-title">Quem criou estes kits</h2>
-          <p>Glaucia Soares é enfermeira integrativa e trabalha com práticas integrativas e complementares em saúde. Os Kits Frequenciais nasceram do que ela usa em consultório: imagem, respiração, palavra e repetição como apoio à presença.</p>
+          <p>Glaucia Soares é terapeuta de saúde integrativa e trabalha com práticas integrativas e complementares em saúde. Os Kits Frequenciais nasceram do que ela usa em consultório: imagem, respiração, palavra e repetição como apoio à presença.</p>
           <p className={styles.signatureLine}>Glaucia Soares · Cuidado Integrativo e Biofísica</p>
         </div>
       </section>
 
-      <section className={styles.compliance} aria-label="Informações profissionais e aviso legal">
+      <section className={`${styles.compliance} on-light`} aria-label="Informações profissionais e aviso legal">
         <div className="container">
           <ProfessionalIdentity />
           <LegalNotice />
