@@ -10,6 +10,7 @@ export interface ServiceContent {
   whatsappUrl: string;
   cardDescription: string;
   cardTitle?: string;
+  image?: { src: string; alt: string };
 }
 
 export const services: ServiceContent[] = [
@@ -35,14 +36,14 @@ export const services: ServiceContent[] = [
   {
     slug: "mapeamento-bioinformacional",
     legacyPath: "/servico-mapeamento-bioinformacional.html",
-    eyebrow: "Análise de campo",
-    title: "Mapeamento Bioinformacional",
+    eyebrow: "Emorph · Análise de campo",
+    title: "Mapeamento Bioinformacional Emorph",
     description:
       "E se você pudesse visualizar quais sistemas do seu organismo estão pedindo mais atenção — antes de escolher por onde começar a cuidar? É essa leitura…",
     paragraphs: [
       "E se você pudesse visualizar quais sistemas do seu organismo estão pedindo mais atenção — antes de escolher por onde começar a cuidar? É essa leitura que o Mapeamento Bioinformacional oferece.",
-      "Por meio de tecnologia de análise do campo bioinformacional, a avaliação observa como o seu terreno biológico está organizado neste momento: sistemas orgânicos, metabolismo, microbiota, fatores ambientais, eixo neuroendócrino e outros marcadores funcionais. A proposta não é procurar doenças, e sim revelar prioridades — quais áreas demandam suporte e em que ordem.",
-      "O processo começa com uma anamnese estruturada e uma fotografia recente, usada apenas como referência individual dentro da tecnologia (nunca para análise estética). Depois do mapeamento, você recebe uma devolutiva em atendimento dedicado, com a interpretação técnica dos achados e um plano de cuidado personalizado.",
+      "O Emorph é uma tecnologia de análise bioinformacional que mapeia os 5 níveis do biocampo e do campo mórfico, revelando padrões que influenciam o equilíbrio físico e emocional: sistemas orgânicos, metabolismo, microbiota, fatores ambientais, eixo neuroendócrino e outros marcadores funcionais. A proposta não é procurar doenças, e sim revelar prioridades — quais áreas demandam suporte e em que ordem.",
+      "A partir da análise, você agenda a consulta presencial com a Glaucia, que faz a interpretação personalizada do seu mapa e indica a terapêutica mais adequada ao seu momento — biorressonância, modulação do terreno biológico e práticas de equilíbrio e bem-estar.",
       "É indicado para quem convive com sintomas recorrentes, baixa vitalidade, sobrecarga emocional ou quer começar um acompanhamento integrativo com clareza e método.",
     ],
     note: "O mapeamento não tem finalidade diagnóstica e não substitui exames clínicos ou laboratoriais. É um recurso complementar de leitura funcional.",
@@ -51,6 +52,10 @@ export const services: ServiceContent[] = [
       "https://wa.me/5517996823466?text=Ol%C3%A1%2C%20Glaucia%21%20Gostaria%20de%20agendar%20um%20Mapeamento%20Bioinformacional.",
     cardDescription:
       "Leitura do campo bioinformacional para revelar quais sistemas do organismo pedem mais atenção — e por onde começar.",
+    image: {
+      src: "/images/site/emorph.jpg",
+      alt: "Aparelho Emorph, tecnologia de análise bioinformacional, com o símbolo do infinito iluminado",
+    },
   },
   {
     slug: "biorressonancia",

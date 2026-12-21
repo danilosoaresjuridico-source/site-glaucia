@@ -41,7 +41,7 @@ export default function HomePage() {
               telephone: "+55 17 99682-3466",
               address: {
                 "@type": "PostalAddress",
-                streetAddress: "Rua Voluntários de São Paulo, 3180, Sala 122",
+                streetAddress: "Rua Dr. Presciliano Pinto, 1693",
                 addressLocality: "São José do Rio Preto",
                 addressRegion: "SP",
                 addressCountry: "BR",
@@ -190,9 +190,10 @@ export default function HomePage() {
               </div>
               <div className={styles.contactItem}>
                 <p className={styles.contactLabel}>Endereço</p>
-                <a href="https://www.google.com/maps/search/?api=1&query=Rua+Volunt%C3%A1rios+de+S%C3%A3o+Paulo+3180+S%C3%A3o+Jos%C3%A9+do+Rio+Preto" target="_blank" rel="noopener noreferrer">
-                  Edifício Calil Buchala, Sala 122<br />Rua Voluntários de São Paulo, 3180 — Centro<br />São José do Rio Preto/SP
+                <a href="https://www.google.com/maps/search/?api=1&query=Rua+Dr.+Presciliano+Pinto+1693+S%C3%A3o+Jos%C3%A9+do+Rio+Preto" target="_blank" rel="noopener noreferrer">
+                  Rua Dr. Presciliano Pinto, 1693 — Boa Vista<br />São José do Rio Preto/SP
                 </a>
+                <p>Edifício Calil Buchala, Sala 122<br />Rua Voluntários de São Paulo, 3180 — Centro (em reforma)</p>
               </div>
               <div className={styles.contactItem}>
                 <p className={styles.contactLabel}>Horário de atendimento</p>
@@ -200,7 +201,7 @@ export default function HomePage() {
               </div>
             </div>
             <div className={styles.map}>
-              <iframe title="Mapa — localização da clínica" loading="lazy" referrerPolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Rua+Volunt%C3%A1rios+de+S%C3%A3o+Paulo,+3180,+S%C3%A3o+Jos%C3%A9+do+Rio+Preto+-+SP&output=embed" />
+              <iframe title="Mapa — localização da clínica" loading="lazy" referrerPolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Rua+Dr.+Presciliano+Pinto,+1693,+São+José+do+Rio+Preto+-+SP&output=embed" />
             </div>
           </div>
         </div>
